@@ -50,7 +50,7 @@ dev_dependencies:
     sdk: flutter
   integration_test:
     sdk: flutter
-  analyzer: ^12.1.0
+  analyzer: ">=12.1.0 <15.0.0"
   flutter_lints: ^6.0.0
   idb_shim: ^2.9.9
   test: ^1.25.15
