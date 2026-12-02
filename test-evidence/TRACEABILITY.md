@@ -949,7 +949,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1357
+- event_sourcing/lib/src/sync/drain.dart:1358
 
 Tests:
 
@@ -974,7 +974,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1666
+- event_sourcing/lib/src/sync/drain.dart:1667
 
 Tests:
 
@@ -986,7 +986,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1461
+- event_sourcing/lib/src/sync/drain.dart:1462
 
 Tests:
 
@@ -1022,7 +1022,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1670
+- event_sourcing/lib/src/sync/drain.dart:1671
 
 Tests:
 
@@ -1167,7 +1167,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1767
+- event_sourcing/lib/src/sync/drain.dart:1768
 
 Tests:
 
@@ -1308,8 +1308,8 @@ Code:
 
 - event_sourcing/lib/src/storage/attempt_result.dart:104
 - event_sourcing/lib/src/storage/queue_records.dart:618
-- event_sourcing/lib/src/sync/drain.dart:1072
-- event_sourcing/lib/src/sync/drain.dart:315
+- event_sourcing/lib/src/sync/drain.dart:1073
+- event_sourcing/lib/src/sync/drain.dart:316
 
 Tests:
 
@@ -1371,7 +1371,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1354
+- event_sourcing/lib/src/sync/drain.dart:1355
 
 Tests:
 
@@ -1382,7 +1382,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1284
+- event_sourcing/lib/src/sync/drain.dart:1285
 
 Tests:
 
@@ -1415,7 +1415,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:385
+- event_sourcing/lib/src/sync/drain.dart:386
 
 Tests:
 
@@ -1837,7 +1837,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1344
+- event_sourcing/lib/src/sync/drain.dart:1345
 
 Tests:
 
@@ -1856,7 +1856,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1563
+- event_sourcing/lib/src/sync/drain.dart:1564
 
 Tests:
 
@@ -1880,8 +1880,8 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1457
-- event_sourcing/lib/src/sync/drain.dart:1509
+- event_sourcing/lib/src/sync/drain.dart:1458
+- event_sourcing/lib/src/sync/drain.dart:1510
 
 Tests:
 
@@ -1906,7 +1906,7 @@ Tests:
 Code:
 
 - event_sourcing/lib/src/storage/fifo_entry.dart:384
-- event_sourcing/lib/src/sync/drain.dart:1662
+- event_sourcing/lib/src/sync/drain.dart:1663
 
 Tests:
 
@@ -1927,8 +1927,8 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1656
-- event_sourcing/lib/src/sync/drain.dart:1694
+- event_sourcing/lib/src/sync/drain.dart:1657
+- event_sourcing/lib/src/sync/drain.dart:1695
 
 Tests:
 
@@ -2021,7 +2021,7 @@ Code:
 
 - event_sourcing/lib/src/storage/postgres/postgres_backend.dart:3026
 - event_sourcing/lib/src/storage/storage_backend.dart:1508
-- event_sourcing/lib/src/sync/drain.dart:1567
+- event_sourcing/lib/src/sync/drain.dart:1568
 
 Tests:
 
@@ -2047,7 +2047,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1452
+- event_sourcing/lib/src/sync/drain.dart:1453
 
 Tests:
 
@@ -2064,8 +2064,8 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1761
-- event_sourcing/lib/src/sync/drain.dart:1800
+- event_sourcing/lib/src/sync/drain.dart:1762
+- event_sourcing/lib/src/sync/drain.dart:1801
 
 Tests:
 
@@ -2086,7 +2086,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1731
+- event_sourcing/lib/src/sync/drain.dart:1732
 
 Tests:
 
@@ -3057,7 +3057,7 @@ Tests:
 Code:
 
 - event_sourcing/lib/src/sync/drain.dart:27
-- event_sourcing/lib/src/sync/drain.dart:413
+- event_sourcing/lib/src/sync/drain.dart:414
 
 Tests:
 
@@ -3140,7 +3140,7 @@ Code:
 
 - event_sourcing/lib/src/destinations/destination_registry.dart:11
 - event_sourcing/lib/src/storage/queue_records.dart:4
-- event_sourcing/lib/src/sync/drain.dart:1673
+- event_sourcing/lib/src/sync/drain.dart:1674
 - event_sourcing/lib/src/sync/fill_batch.dart:13
 - event_sourcing/lib/src/sync/historical_replay.dart:8
 - event_sourcing/lib/src/sync/sync_cycle.dart:23
@@ -3429,11 +3429,11 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:1020
-- event_sourcing/lib/src/sync/drain.dart:1035
+- event_sourcing/lib/src/sync/drain.dart:1021
+- event_sourcing/lib/src/sync/drain.dart:1036
 - event_sourcing/lib/src/sync/drain.dart:39
-- event_sourcing/lib/src/sync/drain.dart:413
-- event_sourcing/lib/src/sync/drain.dart:717
+- event_sourcing/lib/src/sync/drain.dart:414
+- event_sourcing/lib/src/sync/drain.dart:718
 - event_sourcing/lib/src/sync/sync_cycle.dart:12
 
 Tests:
@@ -4368,7 +4368,7 @@ Code:
 
 - event_sourcing/lib/src/storage/fifo_entry.dart:367
 - event_sourcing/lib/src/sync/drain.dart:55
-- event_sourcing/lib/src/sync/drain.dart:882
+- event_sourcing/lib/src/sync/drain.dart:883
 
 Tests:
 
@@ -4444,7 +4444,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:821
+- event_sourcing/lib/src/sync/drain.dart:822
 
 Tests:
 
@@ -4455,7 +4455,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:852
+- event_sourcing/lib/src/sync/drain.dart:853
 
 Tests:
 
@@ -4672,7 +4672,7 @@ Tests:
 Code:
 
 - event_sourcing/lib/src/storage/storage_backend.dart:1565
-- event_sourcing/lib/src/sync/drain.dart:818
+- event_sourcing/lib/src/sync/drain.dart:819
 
 Tests:
 
@@ -4690,7 +4690,7 @@ Tests:
 Code:
 
 - event_sourcing/lib/src/storage/attempt_result.dart:114
-- event_sourcing/lib/src/sync/drain.dart:1093
+- event_sourcing/lib/src/sync/drain.dart:1094
 
 Tests:
 
@@ -4987,8 +4987,8 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:969
-- event_sourcing/lib/src/sync/drain.dart:990
+- event_sourcing/lib/src/sync/drain.dart:970
+- event_sourcing/lib/src/sync/drain.dart:991
 
 Tests:
 
@@ -5009,7 +5009,7 @@ Tests:
 
 Code:
 
-- event_sourcing/lib/src/sync/drain.dart:991
+- event_sourcing/lib/src/sync/drain.dart:992
 - event_sourcing/lib/src/sync/fill_batch.dart:56
 - event_sourcing/lib/src/sync/historical_replay.dart:364
 
@@ -5028,7 +5028,7 @@ Tests:
 Code:
 
 - event_sourcing/lib/src/storage/send_result.dart:143
-- event_sourcing/lib/src/sync/drain.dart:354
+- event_sourcing/lib/src/sync/drain.dart:355
 
 Tests:
 
@@ -5042,7 +5042,7 @@ Tests:
 Code:
 
 - event_sourcing/lib/src/storage/send_result.dart:144
-- event_sourcing/lib/src/sync/drain.dart:355
+- event_sourcing/lib/src/sync/drain.dart:356
 
 Tests:
 
@@ -8368,7 +8368,7 @@ Code:
 - event_sourcing/lib/src/storage/sembast_backend.dart:527
 - event_sourcing/lib/src/storage/storage_backend.dart:215
 - event_sourcing/lib/src/storage/storage_backend.dart:648
-- event_sourcing/lib/src/sync/drain.dart:1749
+- event_sourcing/lib/src/sync/drain.dart:1750
 - event_sourcing/lib/src/sync/succession_restore.dart:406
 
 Tests:
@@ -9801,7 +9801,7 @@ Code:
 - event_sourcing/lib/src/storage/postgres/postgres_backend.dart:2784
 - event_sourcing/lib/src/storage/postgres/postgres_backend.dart:2845
 - event_sourcing/lib/src/sync/drain.dart:35
-- event_sourcing/lib/src/sync/drain.dart:389
+- event_sourcing/lib/src/sync/drain.dart:390
 
 Tests:
 
@@ -10007,7 +10007,7 @@ Code:
 - event_sourcing/lib/src/storage/postgres/postgres_backend.dart:2759
 - event_sourcing/lib/src/storage/postgres/postgres_backend.dart:2784
 - event_sourcing/lib/src/storage/postgres/postgres_backend.dart:2845
-- event_sourcing/lib/src/sync/drain.dart:970
+- event_sourcing/lib/src/sync/drain.dart:971
 
 Tests:
 
