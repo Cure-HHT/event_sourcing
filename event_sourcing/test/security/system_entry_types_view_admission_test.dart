@@ -41,7 +41,7 @@ Future<List<Map<String, dynamic>>> _bootAndRead({
     );
     // Bootstrap itself emits library-generated events (lib-version boot,
     // entry-type registry snapshot), so no user append is needed.
-    return backend.findViewRows(bundle.eventStore.copyIdOf('audit'));
+    return await backend.findViewRows(bundle.eventStore.copyIdOf('audit'));
   } finally {
     await backend.close();
   }

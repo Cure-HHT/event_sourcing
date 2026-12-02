@@ -32,16 +32,15 @@ Middleware authMiddleware(PrincipalAuthValidator validator) {
         return Response(401);
       }
       final credential = header.substring('Bearer '.length);
+      final Principal principal;
       try {
-        final principal = await validator.authenticate(credential);
-        return inner(
-          request.change(context: {_kPrincipalContextKey: principal}),
-        );
+        principal = await validator.authenticate(credential);
       } on AuthenticationDenied {
         return Response(401);
       } catch (_) {
         return Response(500);
       }
+      return inner(request.change(context: {_kPrincipalContextKey: principal}));
     };
   };
 }
