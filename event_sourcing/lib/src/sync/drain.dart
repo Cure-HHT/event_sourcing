@@ -307,9 +307,10 @@ Future<void> drain(
       // Implements: EVS-DEV-delivery-channel/G
       // the delivery's number (the record's plus one) and link (the
       //   record's hash) are those of the record read in the fence.
+      final builtFrom = delivery?.builtFrom;
       if (delivery != null &&
           await backend.readSenderChannelRecordTxn(txn, destinationId) !=
-              delivery.builtFrom) {
+              builtFrom) {
         return false;
       }
       // Implements: EVS-DEV-delivery-channel/I
