@@ -1,0 +1,8 @@
+The process for merging a work branch into next:
+  1. git fetch origin
+  2. git switch next                    Refused while another worktree has next: wait, then retry.
+  3. git merge --ff-only origin/next
+  4. git merge --no-ff <work-branch>    A conflict in another session's files: stop and report it.
+  5. git push origin next
+  6. git switch <work-branch>           This frees next for the next worktree.
+Do not use git checkout -B next or git branch -f next.

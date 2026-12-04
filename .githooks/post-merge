@@ -1,0 +1,9 @@
+#!/bin/sh
+# Reminds a worktree on `next` to push and then leave `next` after a merge.
+# The process text is in next-process.txt beside this hook.
+
+[ "$(git symbolic-ref -q --short HEAD)" = "next" ] || exit 0
+# A fast-forward to origin/next leaves nothing to push.
+[ "$(git rev-parse HEAD)" != "$(git rev-parse -q --verify origin/next)" ] || exit 0
+echo "Merged into next. Push next now, then switch back to your work branch." >&2
+cat "$(dirname "$0")/next-process.txt" >&2
