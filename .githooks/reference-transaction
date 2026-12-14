@@ -1,0 +1,52 @@
+#!/bin/sh
+# Refuses to move the local branch `next` while another worktree has it
+# checked out.
+#
+# `git checkout`, `git switch` and `git branch -f` already refuse a branch
+# that another worktree holds. `git checkout -B next` does not: it moves the
+# branch under the other worktree. Then two worktrees sit on
+# `next`, and the move can drop commits the other worktree made.
+#
+# One worktree at a time checks out `next`, merges, pushes, and then
+# switches back to its own branch. A worktree that finds `next` held waits.
+# next-process.txt beside this hook states the process.
+
+[ "$1" = "prepared" ] || exit 0
+
+touches_next=0
+while read -r _old _new ref; do
+  if [ "$ref" = "refs/heads/next" ]; then
+    touches_next=1
+  fi
+done
+[ "$touches_next" -eq 1 ] || exit 0
+
+here="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+here="$(cd "$here" && pwd -P)"
+
+holder=""
+path=""
+while read -r key value; do
+  case "$key" in
+    worktree) path="$value" ;;
+    branch)
+      if [ "$value" = "refs/heads/next" ]; then
+        if [ -d "$path" ]; then
+          path="$(cd "$path" && pwd -P)"
+        fi
+        if [ "$path" != "$here" ]; then
+          holder="$path"
+        fi
+      fi
+      ;;
+  esac
+done <<WORKTREES
+$(git worktree list --porcelain)
+WORKTREES
+
+[ -n "$holder" ] || exit 0
+
+echo "refused: the branch 'next' is checked out in $holder." >&2
+echo "Wait until that worktree finishes its merge and leaves 'next', then retry." >&2
+cat "$(dirname "$0")/next-process.txt" >&2
+exit 1
