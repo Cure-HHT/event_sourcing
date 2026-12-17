@@ -177,7 +177,11 @@ reference_patterns = []
 # test's real `suite.path` and line, so a result binds to the test that
 # produced it. `credit_coverage = "verified"` credits the lcov_tested dimension
 # from covered // Implements: lines, and a red target marks that credit
-# failing.
+# failing. The targets of the example packages (reaction/example and
+# event_sourcing/example*) declare no coverage: `flutter test` measures only
+# the package it runs in, an example's own lib/ is not a [scanning.code]
+# directory, and a coverage report that names no scanned file is an
+# ingestion fault.
 #
 # Each command writes the machine JSON, with its lcov, into the target's own
 # folder, .results/<name>/, whose absolute path elspais passes in
@@ -266,12 +270,10 @@ credit_coverage = "verified"
 name = "reaction-example"
 groups = ["default", "evidence", "unit", "demos"]
 cwd = "reaction/example"
-command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --coverage --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl --coverage-path=$ELSPAIS_TARGET_OUTPUT/lcov.info"
+command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl"
 reporter = "flutter-machine"
 results = "machine.jsonl"
-coverage = "lcov.info"
 match = "source"
-credit_coverage = "verified"
 
 [[scanning.test.targets]]
 name = "reaction_widgets"
@@ -312,34 +314,28 @@ credit_coverage = "verified"
 name = "event_sourcing-example"
 groups = ["default", "evidence", "unit", "demos"]
 cwd = "event_sourcing/example"
-command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --coverage --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl --coverage-path=$ELSPAIS_TARGET_OUTPUT/lcov.info"
+command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl"
 reporter = "flutter-machine"
 results = "machine.jsonl"
-coverage = "lcov.info"
 match = "source"
-credit_coverage = "verified"
 
 [[scanning.test.targets]]
 name = "event_sourcing-example_action_permissions"
 groups = ["default", "evidence", "unit", "demos"]
 cwd = "event_sourcing/example_action_permissions"
-command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --coverage --concurrency=1 --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl --coverage-path=$ELSPAIS_TARGET_OUTPUT/lcov.info"
+command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --concurrency=1 --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl"
 reporter = "flutter-machine"
 results = "machine.jsonl"
-coverage = "lcov.info"
 match = "source"
-credit_coverage = "verified"
 
 [[scanning.test.targets]]
 name = "event_sourcing-example_clinical_scopes"
 groups = ["default", "evidence", "unit", "demos"]
 cwd = "event_sourcing/example_clinical_scopes"
-command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --coverage --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl --coverage-path=$ELSPAIS_TARGET_OUTPUT/lcov.info"
+command = "env -u PG_TEST_URL -u PG_TEST_URLS -u PG_TEST_URL_OTHER_SERVER -u EVS_THROUGHPUT_TEST flutter test --no-pub --machine --file-reporter=json:$ELSPAIS_TARGET_OUTPUT/machine.jsonl"
 reporter = "flutter-machine"
 results = "machine.jsonl"
-coverage = "lcov.info"
 match = "source"
-credit_coverage = "verified"
 
 # The browser suite: @TestOn('browser') files on sembast_web over IndexedDB.
 # No coverage: the Chrome platform collects none.
@@ -386,9 +382,7 @@ cwd = "event_sourcing/example_action_permissions"
 command = "../../tools/run-checks.sh target postgres"
 reporter = "flutter-machine"
 results = "*.jsonl"
-coverage = "lcov.info"
 match = "source"
-credit_coverage = "verified"
 
 # The throughput guard (EVS_THROUGHPUT_TEST=1): builds the baseline commit in
 # a temporary worktree, so it needs the full git history. It measures, so it
