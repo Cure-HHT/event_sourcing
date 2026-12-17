@@ -99,9 +99,9 @@ jobs:
       cancel-in-progress: false
     steps:
       # Implements: HHT-OPS-composite-action-library/A+B
-      - uses: Cure-HHT/hht_workflows/.github/actions/validation-summary-gate@877c74af2060a3313a76df65618aaa8b32404784  # hht_workflows #83 merge on main (CUR-1030)
+      - uses: Cure-HHT/hht_workflows/.github/actions/validation-summary-gate@20105b47e34d459198dbd5b9e46dd510292dc9ad  # v3.0.0
       # Implements: HHT-OPS-composite-action-library/A+B
       - if: failure() || cancelled()
-        uses: Cure-HHT/hht_workflows/.github/actions/validation-summary-gate@877c74af2060a3313a76df65618aaa8b32404784  # hht_workflows #83 merge on main (CUR-1030)
+        uses: Cure-HHT/hht_workflows/.github/actions/validation-summary-gate@20105b47e34d459198dbd5b9e46dd510292dc9ad  # v3.0.0
         with:
           mode: job-failed

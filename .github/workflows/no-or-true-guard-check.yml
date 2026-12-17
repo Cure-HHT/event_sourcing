@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      # SHA-pinned to the v1.3.0 release commit, per hht_workflows's
+      # SHA-pinned to a release commit, per hht_workflows's
       # documented consumer-pinning convention (README.md "Versioning &
       # releases").
-      - uses: Cure-HHT/hht_workflows/.github/actions/no-or-true-guard-check@26aef6a28da88998075e2e0a7832265a52dde219
+      - uses: Cure-HHT/hht_workflows/.github/actions/no-or-true-guard-check@20105b47e34d459198dbd5b9e46dd510292dc9ad  # v3.0.0

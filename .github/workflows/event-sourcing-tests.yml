@@ -110,7 +110,15 @@ jobs:
           {
             echo "python_version=$PYTHON_VERSION"
             echo "flutter_version=$FLUTTER_VERSION"
-            echo "postgres_image=$POSTGRES_IMAGE"
+            # Service containers start before any step, so no step can route
+            # their pull through a mirror. A Docker Hub official image is
+            # named by its mirror.gcr.io reference: same content, same
+            # digests, without depending on Hub accepting the runner.
+            case "$POSTGRES_IMAGE" in
+              *.*/*|*:*/*|localhost/*) echo "postgres_image=$POSTGRES_IMAGE" ;;
+              */*) echo "postgres_image=mirror.gcr.io/$POSTGRES_IMAGE" ;;
+              *) echo "postgres_image=mirror.gcr.io/library/$POSTGRES_IMAGE" ;;
+            esac
             # The repo commits no pubspec.lock, so the pubspecs alone never
             # change the pub cache key and an exact hit is never re-saved.
             # An ISO-week bucket lets the cache pick up newly resolved
