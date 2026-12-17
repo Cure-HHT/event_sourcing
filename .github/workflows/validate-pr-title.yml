@@ -24,4 +24,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: Cure-HHT/hht_workflows/.github/actions/validate-pr-title@6fd97ba504bfa8e1f07a7cafc7b58f3ae75a7e1d  # v1.15.0
+      - uses: Cure-HHT/hht_workflows/.github/actions/validate-pr-title@20105b47e34d459198dbd5b9e46dd510292dc9ad  # v3.0.0
