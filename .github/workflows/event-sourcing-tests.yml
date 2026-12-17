@@ -496,14 +496,23 @@ jobs:
         run: |
           . .github/versions.env
           python -m pip install "elspais==${ELSPAIS_VERSION}"
-      # merge-multiple restores every file to its own path, so each target's
-      # folder, fingerprint included, is .results/<target>/ again.
+      # Each artifact lands in a folder of its own, and the next step copies
+      # them onto the checkout one after another, so each target's folder,
+      # fingerprint included, is .results/<target>/ again. The Postgres parts
+      # all carry the same per-target records (the run fingerprint and
+      # elspais's coverage record); extracted onto one path at once, as
+      # merge-multiple does, their bytes interleave into a record that does
+      # not parse. Copied in turn, the last part's records stand whole.
       - name: Download every job's results
         uses: actions/download-artifact@v4
         with:
           pattern: results-*
-          merge-multiple: true
-          path: .
+          path: ${{ runner.temp }}/results
+      - name: Restore every job's results to its own path
+        run: |
+          for artifact in "$RUNNER_TEMP"/results/results-*/; do
+            cp -R "$artifact". .
+          done
       - name: Merge the coverage of each target's pieces and shards
         run: tools/run-checks.sh merge-coverage
       # `elspais evidence verify --targets evidence` with the facts the
